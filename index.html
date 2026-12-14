@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Learning Keamanan Digital</title>
+
+<style>
+:root {
+  --blue:#1e4fd8;
+  --purple:#6d3fd4;
+  --bg:#f6f8ff;
+  --white:#fff;
+  --ink:#14213d;
+  --line:#d6def5;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+}
+
+/* HEADER */
+header {
+  position:sticky;
+  top:0;
+  background:white;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid var(--line);
+  z-index:10;
+}
+
+header b { color:var(--blue); }
+
+.bar {
+  flex:1;
+  height:9px;
+  background:#e8efff;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+#barfill {
+  display:block;
+  height:100%;
+  width:12.5%;
+  background:var(--purple);
+  transition:.3s;
+}
+
+.step {
+  font-size:13px;
+  white-space:nowrap;
+}
+
+/* CONTENT */
+main {
+  max-width:850px;
+  margin:auto;
+  padding:20px;
+}
+
+.slide {
+  display:none;
+}
+
+.slide.active {
+  display:block;
+  animation:fade .3s;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.card {
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  margin-bottom:18px;
+  border:1px solid var(--line);
+  box-shadow:0 3px 12px #00000008;
+}
+
+h1,h2 { color:var(--blue); }
+
+.badge {
+  background:var(--purple);
+  color:white;
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:13px;
+}
+
+.hero { text-align:center; }
+
+.hero .icon {
+  font-size:75px;
+  margin:15px;
+}
+
+.meta {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;
+  text-align:left;
+}
+
+.meta div {
+  background:#e8efff;
+  padding:12px;
+  border-radius:10px;
+}
+
+.meta b {
+  display:block;
+  color:var(--blue);
+}
+
+/* BUTTON */
+button {
+  border:0;
+  padding:12px 22px;
+  border-radius:10px;
+  background:var(--purple);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover { opacity:.85; }
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.secondary {
+  background:#e8efff;
+  color:var(--blue);
+}
+
+.navigation {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:20px;
+}
+
+.item {
+  background:#e8efff;
+  padding:15px;
+  margin:10px 0;
+  border-radius:12px;
+}
+
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:10px 0;
+  background:#e8efff;
+  color:var(--ink);
+  border:2px solid transparent;
+}
+
+.option:hover {
+  border-color:var(--purple);
+}
+
+#feedback {
+  margin-top:15px;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  color:#667085;
+  font-size:13px;
+}
+
+@media(max-width:500px) {
+  main {padding:12px;}
+  .card {padding:18px;}
+  header {gap:8px;}
+  .step {font-size:11px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <b>🛡️ Keamanan Digital</b>
+  <div class="bar">
+    <i id="barfill"></i>
+  </div>
+  <span class="step" id="stepLbl">Slide 1/8</span>
+</header>
+
+<main>
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+  <div class="card hero">
+    <span class="badge">Modul Digital Interaktif</span>
+    <div class="icon">🛡️💻</div>
+    <h1>E-Learning Keamanan Digital</h1>
+    <p>
+      Belajar mengenali ancaman di internet dan melindungi
+      data pribadi dengan mudah.
+    </p>
+
+    <div class="meta">
+      <div><b>Mata Pelajaran</b>Informatika</div>
+      <div><b>Materi</b>Keamanan Digital</div>
+      <div><b>Sasaran</b>SMP/MTs Kelas VII–IX</div>
+      <div><b>Waktu</b>±30 Menit</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Petunjuk Penggunaan</h3>
+    <ul>
+      <li>Tekan tombol Mulai Belajar.</li>
+      <li>Baca materi pada setiap slide.</li>
+      <li>Gunakan tombol Lanjut dan Kembali.</li>
+      <li>Kerjakan kuis pada slide terakhir.</li>
+    </ul>
+    <div class="navigation">
+      <span></span>
+      <button onclick="nextSlide()">Mulai Belajar ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+  <div class="card">
+    <span class="badge">Slide 2</span>
+    <h2>🎯 Tujuan Pembelajaran</h2>
+    <p>Setelah mempelajari materi ini, peserta didik mampu:</p>
+    <ol>
+      <li>Memahami pengertian keamanan digital.</li>
+      <li>Mengenali berbagai ancaman di internet.</li>
+      <li>Melindungi data pribadi.</li>
+      <li>Membuat kata sandi yang kuat.</li>
+      <li>Menghindari tautan mencurigakan.</li>
+      <li>Menerapkan kebiasaan aman saat menggunakan internet.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Pertanyaan Pemantik</h3>
+    <p>Mengapa kita harus menjaga keamanan data pribadi saat menggunakan internet?</p>
+    <div class="item">
+      Karena data pribadi dapat disalahgunakan oleh orang lain jika tidak dilindungi.
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="secondary" onclick="prevSlide()">◀ Kembali</button>
+    <button onclick="nextSlide()">Lanjut ▶</button>
+  </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+  <div class="card">
+    <span class="badge">Slide 3</span>
+    <h2>🔐 Pengertian Keamanan Digital</h2>
+    <p>
+      Keamanan digital adalah upaya melindungi perangkat,
+      akun, jaringan, dan informasi pribadi dari ancaman
+      yang terjadi di dunia digital.
+    </p>
+
+    <h3>Manfaat Keamanan Digital</h3>
+    <div class="item">🔒 Melindungi informasi pribadi.</div>
+    <div class="item">💻 Menjaga perangkat dari virus.</div>
+    <div class="item">🌐 Menghindari penipuan online.</div>
+    <div class="item">🛡️ Menjaga keamanan akun internet.</div>
+  </div>
+
+  <div class="navigation">
+    <button class="secondary" onclick="prevSlide()">◀ Kembali</button>
+    <button onclick="nextSlide()">Lanjut ▶</button>
+  </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+  <div class="card">
+    <span class="badge">Slide 4</span>
+    <h2>⚠️ Ancaman Keamanan Digital</h2>
+
+    <div class="item">
+      <h3>1. Phishing</h3>
+      Penipuan melalui pesan atau tautan palsu untuk mencuri informasi.
+    </div>
+
+    <div class="item">
+      <h3>2. Malware</h3>
+      Program berbahaya yang dapat merusak perangkat.
+    </div>
+
+    <div class="item">
+      <h3>3. Peretasan</h3>
+      Tindakan masuk ke akun atau sistem tanpa izin.
+    </div>
+
+    <div class="item">
+      <h3>4. Penipuan Online</h3>
+      Penipuan melalui internet untuk mendapatkan uang atau data korban.
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="secondary" onclick="prevSlide()">◀ Kembali</button>
+    <button onclick="nextSlide()">Lanjut ▶</button>
+  </div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+  <div class="card">
+    <span class="badge">Slide 5</span>
+    <h2>👤 Melindungi Data Pribadi</h2>
+
+    <p>
+      Data pribadi adalah informasi yang berkaitan dengan
+      identitas seseorang dan harus dijaga kerahasiaannya.
+    </p>
+
+    <h3>Contoh Data Pribadi</h3>
+    <div class="item">Nama lengkap dan alamat rumah.</div>
+    <div class="item">Nomor telepon dan email.</div>
+    <div class="item">Foto identitas dan informasi akun.</div>
+
+    <h3>Cara Melindunginya</h3>
+    <ul>
+      <li>Jangan membagikan informasi pribadi sembarangan.</li>
+      <li>Gunakan pengaturan privasi akun.</li>
+      <li>Hindari menggunakan Wi-Fi publik untuk transaksi penting.</li>
+      <li>Jangan memberikan kode OTP kepada orang lain.</li>
+    </ul>
+  </div>
+
+  <div class="navigation">
+    <button class="secondary" onclick="prevSlide()">◀ Kembali</button>
+    <button onclick="nextSlide()">Lanjut ▶</button>
+  </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+  <div class="card">
+    <span class="badge">Slide 6</span>
+    <h2>🔑 Membuat Kata Sandi yang Kuat</h2>
+
+    <p>
+      Kata sandi merupakan kunci untuk melindungi akun
+      dari akses orang yang tidak bertanggung jawab.
+    </p>
+
+    <h3>Ciri Kata Sandi yang Kuat</h3>
+    <ul>
+      <li>Menggunakan minimal 12 karakter.</li>
+      <li>Menggabungkan huruf besar dan kecil.</li>
+      <li>Menggunakan angka dan simbol.</li>
+      <li>Tidak menggunakan tanggal lahir.</li>
+      <li>Tidak menggunakan kata sandi yang sama untuk semua akun.</li>
+    </ul>
+
+    <div class="item">
+      <b>Contoh simulasi:</b><br>
+      Kata sandi lemah: 12345678<br>
+      Kata sandi lebih kuat: Bunga!Langit#72
+    </div>
+
+    <p><b>Ingat:</b> Jangan menggunakan contoh tersebut sebagai kata sandi akun asli.</p>
+  </div>
+
+  <div class="navigation">
+    <button class="secondary" onclick="prevSlide()">◀ Kembali</button>
+    <button onclick="nextSlide()">Lanjut ▶</button>
+  </div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+  <div class="card">
+    <span class="badge">Slide 7</span>
+    <h2>📩 Menghindari Pesan Mencurigakan</h2>
+
+    <p>Perhatikan contoh pesan berikut:</p>
+
+    <div class="item">
+      <b>Contoh pesan:</b><br>
+      "Selamat! Anda mendapatkan hadiah.
+      Klik tautan ini dan masukkan password akun Anda."
+    </div>
+
+    <h3>Apa yang harus dilakukan?</h3>
+    <ul>
+      <li>Jangan langsung mengklik tautan.</li>
+      <li>Periksa alamat pengirim.</li>
+      <li>Jangan memberikan password atau kode OTP.</li>
+      <li>Pastikan informasi melalui situs resmi.</li>
+      <li>Laporkan atau blokir pesan penipuan.</li>
+    </ul>
+
+    <div class="item">
+      <b>Kesimpulan:</b>
+      Selalu berpikir sebelum mengklik tautan atau
+      membagikan informasi pribadi.
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="secondary" onclick="prevSlide()">◀ Kembali</button>
+    <button onclick="nextSlide()">Lanjut ▶</button>
+  </div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+  <div class="card">
+    <span class="badge">Slide 8</span>
+    <h2>📝 Kuis Keamanan Digital</h2>
+    <p>Jawablah pertanyaan berikut untuk menguji pemahamanmu.</p>
+
+    <h3>1. Apa yang dimaksud dengan phishing?</h3>
+    <button class="option" onclick="check(this,false,1)">A. Menjaga keamanan komputer</button>
+    <button class="option" onclick="check(this,true,1)">B. Penipuan untuk mencuri informasi</button>
+    <button class="option" onclick="check(this,false,1)">C. Membuat kata sandi</button>
+    <p id="fb1"></p>
+
+    <hr>
+
+    <h3>2. Apa yang harus dilakukan jika menerima tautan mencurigakan?</h3>
+    <button class="option" onclick="check(this,true,2)">A. Tidak langsung mengkliknya</button>
+    <button class="option" onclick="check(this,false,2)">B. Langsung membukanya</button>
+    <button class="option" onclick="check(this,false,2)">C. Membagikannya kepada teman</button>
+    <p id="fb2"></p>
+
+    <hr>
+
+    <h3>3. Manakah contoh kata sandi yang lebih kuat?</h3>
+    <button class="option" onclick="check(this,false,3)">A. 12345678</button>
+    <button class="option" onclick="check(this,false,3)">B. tanggal lahir</button>
+    <button class="option" onclick="check(this,true,3)">C. Bunga!Langit#72</button>
+    <p id="fb3"></p>
+
+    <hr>
+
+    <h3>4. Informasi apa yang tidak boleh diberikan kepada orang lain?</h3>
+    <button class="option" onclick="check(this,false,4)">A. Informasi umum</button>
+    <button class="option" onclick="check(this,true,4)">B. Password dan kode OTP</button>
+    <button class="option" onclick="check(this,false,4)">C. Berita umum</button>
+    <p id="fb4"></p>
+
+    <hr>
+
+    <h3>5. Apa tujuan utama keamanan digital?</h3>
+    <button class="option" onclick="check(this,true,5)">A. Melindungi data dan perangkat</button>
+    <button class="option" onclick="check(this,false,5)">B. Membagikan semua informasi</button>
+    <button class="option" onclick="check(this,false,5)">C. Membuka semua tautan</button>
+    <p id="fb5"></p>
+
+    <div class="item">
+      <h3>Hasil Kuis</h3>
+      <h2 id="score">0 / 5</h2>
+      <p id="result">Jawab semua pertanyaan untuk melihat hasil.</p>
+      <button onclick="location.reload()">🔄 Ulangi Kuis</button>
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button class="secondary" onclick="prevSlide()">◀ Kembali</button>
+    <button onclick="finish()">Selesai ✓</button>
+  </div>
+</section>
+
+<footer>
+  E-Learning Keamanan Digital | Media Pembelajaran Interaktif
+</footer>
+
+</main>
+
+<script>
+
+// JUMLAH SLIDE
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const totalSlides = slides.length;
+
+// PINDAH SLIDE
+function showSlide(number) {
+
+  if(number < 0 || number >= totalSlides) return;
+
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide = number;
+
+  slides[currentSlide].classList.add("active");
+
+  // Update tulisan slide
+  document.getElementById("stepLbl").textContent =
+    "Slide " + (currentSlide + 1) + "/" + totalSlides;
+
+  // Update progress bar
+  let progress = ((currentSlide + 1) / totalSlides) * 100;
+
+  document.getElementById("barfill").style.width =
+    progress + "%";
+
+  // Kembali ke bagian atas
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// TOMBOL LANJUT
+function nextSlide() {
+  if(currentSlide < totalSlides - 1) {
+    showSlide(currentSlide + 1);
+  }
+}
+
+// TOMBOL KEMBALI
+function prevSlide() {
+  if(currentSlide > 0) {
+    showSlide(currentSlide - 1);
+  }
+}
+
+// KUIS
+let answers = {};
+
+const correctAnswers = {
+  1: "B",
+  2: "A",
+  3: "C",
+  4: "B",
+  5: "A"
+};
+
+function check(button, correct, question) {
+
+  if(answers[question] !== undefined) return;
+
+  let buttons = button.parentElement.querySelectorAll(".option");
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  answers[question] = correct;
+
+  if(correct) {
+    button.style.background = "#dcfce7";
+    button.style.color = "#14532d";
+    document.getElementById("fb" + question).textContent =
+      "✔ Benar! Jawaban kamu tepat.";
+  } else {
+    button.style.background = "#fee2e2";
+    button.style.color = "#991b1b";
+    document.getElementById("fb" + question).textContent =
+      "✘ Kurang tepat. Jawaban yang benar adalah " +
+      correctAnswers[question] + ".";
+  }
+
+  updateScore();
+}
+
+// HITUNG NILAI
+function updateScore() {
+
+  let score = Object.values(answers)
+    .filter(answer => answer === true).length;
+
+  document.getElementById("score").textContent =
+    score + " / 5";
+
+  if(Object.keys(answers).length === 5) {
+
+    let result = "";
+
+    if(score === 5) {
+      result = "Sangat baik! Semua jawaban benar. 🎉";
+    } else if(score >= 3) {
+      result = "Bagus! Terus tingkatkan pemahamanmu.";
+    } else {
+      result = "Tetap semangat! Pelajari kembali materinya.";
+    }
+
+    document.getElementById("result").textContent = result;
+  }
+}
+
+// SELESAI
+function finish() {
+
+  if(Object.keys(answers).length < 5) {
+    alert("Silakan jawab semua pertanyaan kuis terlebih dahulu.");
+    return;
+  }
+
+  alert("Selamat! Kamu telah menyelesaikan E-Learning Keamanan Digital.");
+}
+
+</script>
+
+</body>
+</html>
